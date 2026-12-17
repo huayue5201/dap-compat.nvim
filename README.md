@@ -31,20 +31,26 @@ This plugin bridges that gap without pulling in a second debugger core.
 
 ## Installation
 
-With [lazy.nvim](https://github.com/folke/lazy.nvim):
+This plugin is only needed by neotest's DAP strategy, so install it as a dependency of neotest instead of as a standalone plugin. With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
 {
-  "huayue5201/dap-compat.nvim",
-  lazy = false,
+  "nvim-neotest/neotest",
   dependencies = {
-    "huayue5201/dap-core.nvim",
-    "huayue5201/dap-ui.nvim",
+    {
+      "huayue5201/dap-compat.nvim",
+      dependencies = {
+        "huayue5201/dap-core.nvim",
+        "huayue5201/dap-ui.nvim",
+      },
+    },
   },
 }
 ```
 
-`dap-core.nvim` and `dap-ui.nvim` should already be configured normally. This plugin does not require its own `setup()` call.
+If you already configure `dap-core.nvim` and `dap-ui.nvim` elsewhere, you can omit the nested `dependencies` and keep only the `dap-compat.nvim` entry. Let neotest control its loading lifecycle; do not force `lazy = false`.
+
+`dap-core.nvim` and `dap-ui.nvim` should be configured normally. This plugin does not require its own `setup()` call.
 
 ## Usage with neotest
 
